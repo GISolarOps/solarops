@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SolarOps — Proyectos</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--c1:#254766;--c2:#FC6600;--bg:#f5f7fa;--surface:#fff;--surface2:#f9fafb;--border:#e2e8f0;--border2:#cbd5e1;--text1:#1a2836;--text2:#4a5568;--text3:#8e9aab;--green:#16a34a;--greenbg:#dcfce7;--greenbdr:#86efac;--amber:#d97706;--amberbg:#fef3c7;--amberbdr:#fcd34d;--red:#dc2626;--redbg:#fee2e2;--redbdr:#fca5a5;--blue:#0369a1;--bluebg:#e0f2fe;--bluebdr:#7dd3fc;--purple:#7c3aed;--purplebg:#f3e8ff;--purplebdr:#e9d5ff;--radius:8px;--radius-sm:5px;--radius-lg:12px;--shadow:0 1px 3px rgba(0,0,0,.08);--shadow-lg:0 8px 32px rgba(0,0,0,.14)}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text1);min-height:100vh}
+/* TOPBAR */
+.topbar{background:var(--c1);padding:0 24px;height:52px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:50;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.logo-box{width:32px;height:32px;background:var(--c2);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:#fff}
+.logo-name{font-size:15px;font-weight:600;color:#fff}
+.topbar-sep{width:1px;height:24px;background:rgba(255,255,255,.2)}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.tb-avatar{width:32px;height:32px;border-radius:50%;background:var(--c2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;cursor:pointer}
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:56px;background:var(--c1);display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:4px;position:sticky;top:52px;height:calc(100vh - 52px)}
+.sb-icon{width:40px;height:40px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:20px;color:rgba(255,255,255,.5);cursor:pointer;transition:all .12s;position:relative}
+.sb-icon:hover,.sb-icon.active{background:rgba(255,255,255,.12);color:#fff}
+.sb-icon.active::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:3px;height:20px;background:var(--c2);border-radius:0 3px 3px 0}
+.main{flex:1;padding:24px;overflow-y:auto}
+/* KPIs */
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px;box-shadow:var(--shadow);display:flex;align-items:center;gap:14px}
+.kpi-icon{width:44px;height:44px;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.ki-blue{background:var(--bluebg);color:var(--blue)}.ki-green{background:var(--greenbg);color:var(--green)}.ki-amber{background:var(--amberbg);color:var(--amber)}.ki-red{background:var(--redbg);color:var(--red)}
+.kpi-val{font-size:26px;font-weight:600;line-height:1}.kpi-lbl{font-size:12px;color:var(--text3);margin-top:3px}
+/* TOOLBAR */
+.toolbar{display:flex;gap:10px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+.search-box{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);flex:1;max-width:300px;box-shadow:var(--shadow)}
+.search-box input{border:none;outline:none;font-size:13px;background:transparent;color:var(--text1);width:100%}
+.search-box i{color:var(--text3);font-size:16px;flex-shrink:0}
+.filter-sel{padding:8px 10px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:12px;font-family:inherit;background:var(--surface);color:var(--text1);outline:none;box-shadow:var(--shadow)}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:var(--radius-sm);font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;border:1px solid transparent;transition:all .12s}
+.btn-primary{background:var(--c2);color:#fff;border-color:var(--c2)}.btn-primary:hover{background:#e55a00}
+.btn-outline{background:var(--surface);border-color:var(--border);color:var(--text2)}.btn-outline:hover{background:var(--surface2)}
+.btn-danger-outline{background:var(--surface);border-color:var(--redbdr);color:var(--red)}.btn-danger-outline:hover{background:var(--redbg)}
+/* TABLE */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow)}
+.card-hdr{padding:12px 18px;background:var(--surface2);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.card-title{font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.8px;flex:1}
+.table-wrap{overflow-x:auto}
+.proj-table{width:100%;border-collapse:collapse;min-width:700px}
+.proj-table th{padding:10px 14px;background:var(--surface2);text-align:left;font-size:10px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.6px;border-bottom:1px solid var(--border);white-space:nowrap}
+.proj-table td{padding:12px 14px;border-bottom:1px solid var(--border);vertical-align:middle;font-size:13px}
+.proj-table tr:last-child td{border-bottom:none}
+.proj-table tr:hover td{background:var(--surface2)}
+.proj-name{font-weight:600;color:var(--c1);cursor:pointer}.proj-name:hover{text-decoration:underline}
+.proj-code{font-size:11px;color:var(--text3);margin-top:2px}
+.status-badge{padding:3px 10px;border-radius:20px;font-size:11px;font-weight:500;white-space:nowrap}
+.sb-active{background:var(--greenbg);color:var(--green);border:1px solid var(--greenbdr)}.sb-paused{background:var(--amberbg);color:var(--amber);border:1px solid var(--amberbdr)}
+.prog-wrap{display:flex;align-items:center;gap:8px}
+.prog-bg{width:80px;height:7px;background:var(--border);border-radius:10px;overflow:hidden;flex-shrink:0}
+.prog-fill{height:100%;border-radius:10px}
+.prog-pct{font-size:12px;font-weight:500;min-width:32px}
+.tipo-badge{padding:1px 7px;border-radius:20px;font-size:10px;font-weight:500}
+.tb-techo{background:var(--purplebg);color:var(--purple);border:1px solid var(--purplebdr)}.tb-piso{background:var(--amberbg);color:var(--amber);border:1px solid var(--amberbdr)}.tb-flotante{background:var(--bluebg);color:var(--blue);border:1px solid var(--bluebdr)}
+.icon-btn{width:30px;height:30px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text3);font-size:14px;transition:all .12s}
+.icon-btn:hover{background:var(--bluebg);border-color:var(--bluebdr);color:var(--blue)}.icon-btn.del:hover{background:var(--redbg);border-color:var(--redbdr);color:var(--red)}
+.action-cell{display:flex;gap:4px}
+/* EMPTY STATE */
+.empty-state{padding:60px 20px;text-align:center;color:var(--text3)}
+.empty-icon{font-size:48px;margin-bottom:12px;opacity:.3}
+.empty-title{font-size:16px;font-weight:500;color:var(--text2);margin-bottom:6px}
+.empty-sub{font-size:13px;margin-bottom:20px}
+/* OVERLAYS */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:200;overflow-y:auto;padding:20px}
+.overlay.show{display:block}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);width:100%;max-width:680px;margin:0 auto;box-shadow:var(--shadow-lg)}
+.modal-top{background:var(--surface2);padding:14px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;border-radius:var(--radius-lg) var(--radius-lg) 0 0}
+.modal-title{font-size:15px;font-weight:600;flex:1;color:var(--c1)}
+.modal-close{width:30px;height:30px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text3);font-size:15px;transition:all .12s}
+.modal-close:hover{background:var(--redbg);border-color:var(--redbdr);color:var(--red)}
+.modal-body{padding:20px;display:flex;flex-direction:column;gap:14px}
+.modal-foot{padding:12px 20px;border-top:1px solid var(--border);background:var(--surface2);display:flex;align-items:center;justify-content:flex-end;gap:10px;border-radius:0 0 var(--radius-lg) var(--radius-lg)}
+/* FORM */
+.fsec{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.fsec-hdr{padding:8px 14px;background:#eef2f7;border-bottom:1px solid var(--border);font-size:10px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.8px;display:flex;align-items:center;gap:6px}
+.fsec-body{padding:14px;display:flex;flex-direction:column;gap:12px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.fg{display:flex;flex-direction:column;gap:4px}
+.fg label{font-size:10px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.7px}
+.req{color:var(--red)}.hint{font-size:11px;color:var(--text3)}
+.err-msg{font-size:11px;color:var(--red);display:none}
+.fg input,.fg select,.fg textarea{width:100%;padding:8px 11px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:13px;font-family:inherit;outline:none;background:#fff;color:var(--text1);transition:all .15s}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--c1);box-shadow:0 0 0 3px rgba(37,71,102,.08)}
+.fg input.filled{border-color:var(--green)}.fg input[readonly]{background:var(--surface2);color:var(--text2)}
+.fg.has-err .err-msg{display:block}.fg.has-err input,.fg.has-err select{border-color:var(--red)!important}
+/* TIPO */
+.tipo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tipo-opt{border:1.5px solid var(--border);border-radius:var(--radius);padding:12px;cursor:pointer;transition:all .15s;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;user-select:none}
+.tipo-opt:hover{border-color:var(--border2);background:var(--surface2)}
+.tipo-opt.sel-techo{border-color:var(--purple);background:var(--purplebg)}.tipo-opt.sel-piso{border-color:var(--amber);background:var(--amberbg)}.tipo-opt.sel-flotante{border-color:var(--blue);background:var(--bluebg)}
+.tipo-icon{font-size:22px}.tipo-nm{font-size:12px;font-weight:600}.tipo-ds{font-size:10px;color:var(--text3);line-height:1.3}
+.tipo-ck{width:16px;height:16px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:9px;transition:all .15s}
+.sel-techo .tipo-ck{background:var(--purple);border-color:var(--purple);color:#fff}.sel-piso .tipo-ck{background:var(--amber);border-color:var(--amber);color:#fff}.sel-flotante .tipo-ck{background:var(--blue);border-color:var(--blue);color:#fff}
+.tipo-err{font-size:11px;color:var(--red);margin-top:4px;display:none}.tipo-err.show{display:block}
+.hinca-sec{display:none;margin-top:12px;padding:12px;background:#fffbeb;border:1.5px solid var(--amberbdr);border-radius:var(--radius);align-items:center;gap:10px}
+.hinca-sec.show{display:flex}
+.toggle-sw{position:relative;width:40px;height:22px;cursor:pointer;flex-shrink:0}
+.toggle-sw input{opacity:0;width:0;height:0}
+.toggle-track{position:absolute;inset:0;background:var(--border2);border-radius:22px;transition:.2s}
+.toggle-track::before{content:'';position:absolute;width:16px;height:16px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.toggle-sw input:checked+.toggle-track{background:var(--amber)}
+.toggle-sw input:checked+.toggle-track::before{transform:translateX(18px)}
+/* CONFIRM */
+.confirm-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:300;align-items:center;justify-content:center}
+.confirm-overlay.show{display:flex}
+.confirm-box{background:#fff;border-radius:var(--radius-lg);padding:28px;max-width:380px;width:90%;box-shadow:var(--shadow-lg);text-align:center}
+.confirm-icon{width:52px;height:52px;border-radius:50%;background:var(--redbg);color:var(--red);display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 14px}
+/* USER MENU */
+#user-menu{display:none;position:fixed;top:58px;right:16px;background:#fff;border:1px solid var(--border);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12);z-index:200;min-width:220px;overflow:hidden}
+.um-item{display:flex;align-items:center;gap:8px;padding:9px 14px;cursor:pointer;font-size:13px;color:var(--text2);transition:background .1s}
+.um-item:hover{background:var(--surface2)}
+.um-sep{height:1px;background:var(--border);margin:4px 0}
+@media(max-width:768px){.kpi-row{grid-template-columns:repeat(2,1fr)}.sidebar{display:none}.g2,.g3{grid-template-columns:1fr}.tipo-grid{grid-template-columns:1fr}}
+</style>
+<!-- SolarOps DB: Microsoft Graph + SharePoint -->
+<script>
+/**
+ * SolarOps — Capa de datos
+ * Lee y escribe en un Excel de SharePoint usando Microsoft Graph API
+ * con el token de sesión del usuario ya autenticado en Microsoft.
+ *
+ * Configuración requerida por el TI (solo 3 pasos):
+ * 1. Registrar app en Azure AD → obtener CLIENT_ID y TENANT_ID
+ * 2. Dar permisos Files.ReadWrite.All en Microsoft Graph
+ * 3. Agregar la URL de SharePoint como redirect URI
+ */
+
+// ── CONFIGURACIÓN (el TI completa estos valores) ─────────────────────────────
+var SOLAROPS_CONFIG = {
+  clientId:    'REEMPLAZAR_CON_CLIENT_ID',      // Azure AD → App Registration → Application ID
+  tenantId:    'REEMPLAZAR_CON_TENANT_ID',      // Azure AD → Directory ID
+  // Ruta del Excel en SharePoint:
+  // geom > GEOM INDUSTRIAL Documentos > Operaciones > SolarOps > Servidor > [codigo]_[nombre].xlsx
+  sharepointSite: 'geom.sharepoint.com',
+  rutaServidor:   '/sites/root/Shared Documents/Operaciones/SolarOps/Servidor',
+};
+
+// ── ESTADO INTERNO ────────────────────────────────────────────────────────────
+var _msToken     = null;   // token de Microsoft Graph
+var _tokenExpiry = 0;      // timestamp de expiración
+var _conectado   = false;  // si hay conexión con SharePoint
+
+// ── AUTENTICACIÓN SILENCIOSA ──────────────────────────────────────────────────
+// Usa el login de Microsoft que el usuario ya tiene activo en el browser
+async function _getToken() {
+  // Si el token sigue vigente, reutilizarlo
+  if (_msToken && Date.now() < _tokenExpiry - 60000) return _msToken;
+
+  try {
+    var MSAL_URL = 'https://alcdn.msauth.net/browser/2.38.3/js/msal-browser.min.js';
+    // Cargar MSAL si no está cargado
+    if (!window.msal) {
+      await new Promise(function(res, rej) {
+        var s = document.createElement('script');
+        s.src = MSAL_URL; s.onload = res; s.onerror = rej;
+        document.head.appendChild(s);
+      });
+    }
+
+    var msalApp = new msal.PublicClientApplication({
+      auth: {
+        clientId:   SOLAROPS_CONFIG.clientId,
+        authority:  'https://login.microsoftonline.com/' + SOLAROPS_CONFIG.tenantId,
+        redirectUri: window.location.origin,
+      },
+      cache: { cacheLocation: 'sessionStorage' },
+    });
+
+    await msalApp.initialize();
+
+    var accounts = msalApp.getAllAccounts();
+    if (!accounts.length) throw new Error('No hay sesión activa de Microsoft');
+
+    var result = await msalApp.acquireTokenSilent({
+      scopes: ['Files.ReadWrite.All', 'Sites.ReadWrite.All'],
+      account: accounts[0],
+    });
+
+    _msToken     = result.accessToken;
+    _tokenExpiry = Date.now() + (result.expiresOn - new Date()) * 1000;
+    _conectado   = true;
+    return _msToken;
+
+  } catch (e) {
+    console.warn('SolarOps DB: sin conexión SharePoint, usando localStorage.', e.message);
+    _conectado = false;
+    return null;
+  }
+}
+
+// ── GRAPH API HELPER ──────────────────────────────────────────────────────────
+async function _graph(method, path, body) {
+  var token = await _getToken();
+  if (!token) return null;
+  var opts = {
+    method: method,
+    headers: {
+      'Authorization': 'Bearer ' + token,
+      'Content-Type':  'application/json',
+    },
+  };
+  if (body) opts.body = JSON.stringify(body);
+  var r = await fetch('https://graph.microsoft.com/v1.0' + path, opts);
+  if (!r.ok) { console.warn('Graph error', r.status, await r.text()); return null; }
+  return method === 'DELETE' ? true : r.json();
+}
+
+// ── NOMBRE DEL EXCEL POR PROYECTO ─────────────────────────────────────────────
+function _excelNombre(proyecto) {
+  var cod  = (proyecto.codigo || '').replace(/[^a-zA-Z0-9._-]/g, '_');
+  var nom  = (proyecto.nombre || '').replace(/[^a-zA-Z0-9áéíóúÁÉÍÓÚñÑ ._-]/g, '').trim().substring(0, 30);
+  return cod + '_' + nom.replace(/ /g, '_') + '.xlsx';
+}
+
+// ── RUTA DRIVEITEM ─────────────────────────────────────────────────────────────
+function _driveItemPath(fileName) {
+  return '/sites/' + SOLAROPS_CONFIG.sharepointSite +
+    ':/Shared Documents/Operaciones/SolarOps/Servidor/' + encodeURIComponent(fileName) + ':';
+}
+
+// ── LEER EXCEL ────────────────────────────────────────────────────────────────
+async function _leerExcel(proyecto) {
+  var nombre = _excelNombre(proyecto);
+  var base   = _driveItemPath(nombre);
+
+  // Obtener las hojas disponibles
+  var hojas = await _graph('GET', base + '/workbook/worksheets');
+  if (!hojas) return null;
+
+  var datos = {};
+  for (var h of hojas.value) {
+    var hoja  = h.name;
+    var rango = await _graph('GET', base + '/workbook/worksheets/' + encodeURIComponent(hoja) + '/usedRange');
+    if (!rango || !rango.values || rango.values.length < 2) {
+      datos[hoja] = [];
+      continue;
+    }
+    var headers = rango.values[0];
+    datos[hoja] = rango.values.slice(1).map(function(fila) {
+      var obj = {};
+      headers.forEach(function(h, i) { if (h) obj[h] = fila[i] !== undefined ? fila[i] : ''; });
+      return obj;
+    });
+  }
+  return datos;
+}
+
+// ── ESCRIBIR HOJA ─────────────────────────────────────────────────────────────
+async function _escribirHoja(proyecto, hoja, filas, headers) {
+  var nombre = _excelNombre(proyecto);
+  var base   = _driveItemPath(nombre);
+
+  // Construir valores [[header...], [fila1...], [fila2...]...]
+  var valores = [headers];
+  filas.forEach(function(f) {
+    valores.push(headers.map(function(h) { return f[h] !== undefined ? f[h] : ''; }));
+  });
+
+  // Actualizar rango — A1 con dimensiones
+  var rango = 'A1:' + String.fromCharCode(64 + headers.length) + valores.length;
+  var r = await _graph('PATCH',
+    base + '/workbook/worksheets/' + encodeURIComponent(hoja) + '/range(address=\'' + rango + '\')',
+    { values: valores }
+  );
+  return !!r;
+}
+
+// ── CREAR EXCEL NUEVO ─────────────────────────────────────────────────────────
+async function _crearExcel(proyecto) {
+  var nombre = _excelNombre(proyecto);
+  // Crear archivo vacío en SharePoint
+  var contenidoVacio = new Uint8Array([
+    0x50,0x4B,0x05,0x06,0x00,0x00,0x00,0x00,
+    0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,
+    0x00,0x00,0x00,0x00,0x00,0x00
+  ]);
+  // Usar template mínimo via Graph
+  var token = await _getToken();
+  if (!token) return false;
+  var path = 'https://graph.microsoft.com/v1.0/sites/' + SOLAROPS_CONFIG.sharepointSite +
+    ':/Shared Documents/Operaciones/SolarOps/Servidor/' + encodeURIComponent(nombre) + ':/content';
+
+  // Crear hojas necesarias después de crear el archivo
+  // Por simplicidad, usar la API de sessions
+  var r = await fetch(path, {
+    method: 'PUT',
+    headers: {
+      'Authorization': 'Bearer ' + token,
+      'Content-Type':  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    },
+    body: new Blob([contenidoVacio]),
+  });
+  return r.ok;
+}
+
+// ── API PÚBLICA ────────────────────────────────────────────────────────────────
+
+/**
+ * Leer todos los proyectos
+ * Lee primero de localStorage (rápido), luego intenta SharePoint en paralelo
+ */
+window.SolarOpsDB = {
+
+  // Indicador de estado
+  online: function() { return _conectado; },
+
+  // ── PROYECTOS ──────────────────────────────────────────
+  getProyectos: async function() {
+    // Siempre devolver localStorage inmediatamente
+    var local = [];
+    try { local = JSON.parse(localStorage.getItem('solarops_proyectos') || '[]'); } catch(e) {}
+    return local;
+    // TODO post-TI: sincronizar con índice en SharePoint
+  },
+
+  guardarProyecto: async function(proyecto) {
+    // 1. Guardar en localStorage
+    var proyectos = [];
+    try { proyectos = JSON.parse(localStorage.getItem('solarops_proyectos') || '[]'); } catch(e) {}
+    var idx = proyectos.findIndex(function(p) { return p.id === proyecto.id; });
+    if (idx >= 0) proyectos[idx] = proyecto; else proyectos.push(proyecto);
+    localStorage.setItem('solarops_proyectos', JSON.stringify(proyectos));
+
+    // 2. Crear el Excel del proyecto en SharePoint si hay conexión
+    var token = await _getToken();
+    if (token) {
+      await _crearExcelProyecto(proyecto);
+    }
+    return true;
+  },
+
+  // ── TRABAJADORES ────────────────────────────────────────
+  getTrabajadores: async function(proyecto) {
+    var local = _getLocal('trab_' + proyecto.id);
+    _leerExcel(proyecto).then(function(datos) {
+      if (datos && datos.Trabajadores) {
+        localStorage.setItem('solarops_trab_' + proyecto.id, JSON.stringify(datos.Trabajadores));
+      }
+    }).catch(function(){});
+    return local;
+  },
+
+  guardarTrabajadores: async function(proyecto, trabajadores) {
+    _setLocal('trab_' + proyecto.id, trabajadores);
+    var token = await _getToken();
+    if (!token) return true;
+    await _escribirHoja(proyecto, 'Trabajadores', trabajadores,
+      ['id','nombre','cargo','tipos','estado','modulo']);
+    return true;
+  },
+
+  // ── SUBCONTRATOS ─────────────────────────────────────────
+  getSubcontratos: async function(proyecto) {
+    var local = _getLocal('subc_' + proyecto.id);
+    _leerExcel(proyecto).then(function(datos) {
+      if (datos && datos.Subcontratos) {
+        localStorage.setItem('solarops_subc_' + proyecto.id, JSON.stringify(datos.Subcontratos));
+      }
+    }).catch(function(){});
+    return local;
+  },
+
+  guardarSubcontratos: async function(proyecto, subcontratos) {
+    _setLocal('subc_' + proyecto.id, subcontratos);
+    var token = await _getToken();
+    if (!token) return true;
+    await _escribirHoja(proyecto, 'Subcontratos', subcontratos,
+      ['id','tipo','tipoLabel','nombre','rut','desc']);
+    return true;
+  },
+
+  // ── PROTOCOLOS ──────────────────────────────────────────
+  getProtocolos: async function(proyecto) {
+    var local = _getLocal('prot_' + proyecto.id);
+    _leerExcel(proyecto).then(function(datos) {
+      if (datos && datos.Protocolos) {
+        localStorage.setItem('solarops_prot_' + proyecto.id, JSON.stringify(datos.Protocolos));
+      }
+    }).catch(function(){});
+    return local;
+  },
+
+  guardarProtocolo: async function(proyecto, protocolo) {
+    var protocolos = _getLocal('prot_' + proyecto.id) || [];
+    var idx = protocolos.findIndex(function(p) { return p.id === protocolo.id; });
+    if (idx >= 0) protocolos[idx] = protocolo; else protocolos.push(protocolo);
+    _setLocal('prot_' + proyecto.id, protocolos);
+    var token = await _getToken();
+    if (!token) return true;
+    await _escribirHoja(proyecto, 'Protocolos', protocolos,
+      ['id','codigo','nombre','estado','firmaSuper','fechaFirmaSuper','firmaJP','fechaFirmaJP']);
+    return true;
+  },
+
+  // ── ESTADO DE CONEXIÓN ────────────────────────────────────
+  mostrarEstado: function() {
+    var el = document.getElementById('db-status');
+    if (!el) return;
+    if (_conectado) {
+      el.innerHTML = '<i class="ti ti-cloud-check" style="color:var(--green)"></i>';
+      el.title = 'Conectado a SharePoint';
+    } else {
+      el.innerHTML = '<i class="ti ti-cloud-off" style="color:var(--amber)"></i>';
+      el.title = 'Sin conexión a SharePoint — guardando localmente';
+    }
+  },
+};
+
+// ── HELPERS LOCALES ───────────────────────────────────────────────────────────
+function _getLocal(key) {
+  try { return JSON.parse(localStorage.getItem('solarops_' + key) || 'null'); } catch(e) { return null; }
+}
+function _setLocal(key, val) {
+  try { localStorage.setItem('solarops_' + key, JSON.stringify(val)); } catch(e) {}
+}
+
+// ── CREAR EXCEL DE PROYECTO CON HOJAS ─────────────────────────────────────────
+async function _crearExcelProyecto(proyecto) {
+  // Verificar si ya existe
+  var nombre = _excelNombre(proyecto);
+  var check  = await _graph('GET', _driveItemPath(nombre));
+  if (check) return; // ya existe
+
+  // Crear vía Graph usando un xlsx mínimo válido
+  var token = await _getToken();
+  if (!token) return;
+
+  // Cargar SheetJS para generar el Excel
+  if (!window.XLSX) {
+    await new Promise(function(res, rej) {
+      var s = document.createElement('script');
+      s.src = 'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.mini.min.js';
+      s.onload = res; s.onerror = rej;
+      document.head.appendChild(s);
+    });
+  }
+
+  var wb = XLSX.utils.book_new();
+  var hojas = {
+    'Trabajadores': [['id','nombre','cargo','tipos','estado','modulo']],
+    'Subcontratos': [['id','tipo','tipoLabel','nombre','rut','desc']],
+    'Protocolos':   [['id','codigo','nombre','estado','firmaSuper','fechaFirmaSuper','firmaJP','fechaFirmaJP']],
+    'EDPs':         [['id','numero','estado','total','fecha']],
+  };
+
+  Object.keys(hojas).forEach(function(hoja) {
+    var ws = XLSX.utils.aoa_to_sheet(hojas[hoja]);
+    XLSX.utils.book_append_sheet(wb, ws, hoja);
+  });
+
+  var buffer = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+  var path = 'https://graph.microsoft.com/v1.0/sites/' + SOLAROPS_CONFIG.sharepointSite +
+    ':/Shared Documents/Operaciones/SolarOps/Servidor/' + encodeURIComponent(nombre) + ':/content';
+
+  await fetch(path, {
+    method: 'PUT',
+    headers: {
+      'Authorization': 'Bearer ' + token,
+      'Content-Type':  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    },
+    body: new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }),
+  });
+}
+
+// Inicializar al cargar
+(async function() {
+  await _getToken();
+  if (window.SolarOpsDB) window.SolarOpsDB.mostrarEstado();
+})();
+
+</script>
+<!-- SolarOps DB — Google Sheets -->
+<script>
+// ── SOLAROPS DB — Google Sheets ──────────────────────────────────────────────
+// Guarda y lee datos en Google Sheets como base de datos compartida.
+// Todos los usuarios ven los mismos datos en tiempo real.
+
+var GSDB = (function(){
+
+  var SHEET_ID  = '14z-KMYsZbbZ1OJ4OlDYX_oGDjWGthEM2kzvaDyWWbfg';
+  var API_KEY   = 'AIzaSyAP3rDnjcGSW63B1R-IL0BYCKK-RGYx9ow';
+  var API_BASE  = 'https://sheets.googleapis.com/v4/spreadsheets/' + SHEET_ID;
+
+  // Hojas del spreadsheet
+  var HOJAS = {
+    proyectos:    { nombre: 'Proyectos',    cols: ['id','codigo','nombre','cliente','rut','region','comuna','kwp','jp','tipos','hincadora','fechaInicio','fechaTermino','estado','supervisor_hsec','supervisor_fv','equipo_extra'] },
+    trabajadores: { nombre: 'Trabajadores', cols: ['id','proyectoId','nombre','cargo','tipos','estado','modulo'] },
+    subcontratos: { nombre: 'Subcontratos', cols: ['id','proyectoId','tipo','tipoLabel','nombre','rut','desc'] },
+    protocolos:   { nombre: 'Protocolos',   cols: ['id','proyectoId','codigo','nombre','estado','firmaSuper','fechaFirmaSuper','firmaJP','fechaFirmaJP','datos'] },
+  };
+
+  // ── HELPERS ───────────────────────────────────────────────────────────────
+
+  function encode(val) {
+    if (val === null || val === undefined) return '';
+    if (typeof val === 'object') return JSON.stringify(val);
+    return String(val);
+  }
+
+  function decode(val, col) {
+    if (!val && val !== 0) return '';
+    // Detectar JSON
+    if (typeof val === 'string' && (val.startsWith('{') || val.startsWith('['))) {
+      try { return JSON.parse(val); } catch(e) {}
+    }
+    return val;
+  }
+
+  function rowToObj(headers, row) {
+    var obj = {};
+    headers.forEach(function(h, i) {
+      obj[h] = decode(row[i] !== undefined ? row[i] : '');
+    });
+    return obj;
+  }
+
+  function objToRow(cols, obj) {
+    return cols.map(function(c) { return encode(obj[c]); });
+  }
+
+  // ── LEER HOJA ─────────────────────────────────────────────────────────────
+
+  async function leer(hoja) {
+    var nombre = HOJAS[hoja].nombre;
+    try {
+      var url = API_BASE + '/values/' + encodeURIComponent(nombre) + '?key=' + API_KEY;
+      var r = await fetch(url);
+      if (!r.ok) {
+        // Si la hoja no existe aún, retornar vacío
+        if (r.status === 400) return [];
+        throw new Error('HTTP ' + r.status);
+      }
+      var data = await r.json();
+      if (!data.values || data.values.length < 2) return [];
+      var headers = data.values[0];
+      return data.values.slice(1)
+        .filter(function(row) { return row.some(function(c) { return c !== ''; }); })
+        .map(function(row) { return rowToObj(headers, row); });
+    } catch(e) {
+      console.warn('GSDB leer ' + hoja + ':', e.message);
+      // Fallback a localStorage
+      try { return JSON.parse(localStorage.getItem('gsdb_' + hoja) || '[]'); } catch(e2) { return []; }
+    }
+  }
+
+  // ── ESCRIBIR HOJA COMPLETA ────────────────────────────────────────────────
+
+  async function escribir(hoja, filas) {
+    var cfg    = HOJAS[hoja];
+    var nombre = cfg.nombre;
+    var cols   = cfg.cols;
+
+    // Guardar en localStorage como respaldo inmediato
+    try { localStorage.setItem('gsdb_' + hoja, JSON.stringify(filas)); } catch(e) {}
+
+    var valores = [cols].concat(filas.map(function(f) { return objToRow(cols, f); }));
+
+    try {
+      // Primero limpiar la hoja
+      await fetch(API_BASE + '/values/' + encodeURIComponent(nombre) + ':clear?key=' + API_KEY, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+      });
+      // Luego escribir
+      var url = API_BASE + '/values/' + encodeURIComponent(nombre) +
+        '?valueInputOption=RAW&key=' + API_KEY;
+      var r = await fetch(url, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ range: nombre, values: valores }),
+      });
+      if (!r.ok) {
+        var err = await r.json();
+        // Si la hoja no existe, crearla
+        if (err.error && err.error.message && err.error.message.includes('Unable to parse range')) {
+          await crearHoja(nombre, cols, filas);
+          return;
+        }
+        throw new Error('HTTP ' + r.status);
+      }
+    } catch(e) {
+      console.warn('GSDB escribir ' + hoja + ':', e.message);
+    }
+  }
+
+  // ── CREAR HOJA SI NO EXISTE ───────────────────────────────────────────────
+
+  async function crearHoja(nombre, cols, filas) {
+    try {
+      // Agregar hoja
+      await fetch(API_BASE + ':batchUpdate?key=' + API_KEY, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          requests: [{ addSheet: { properties: { title: nombre } } }]
+        }),
+      });
+      // Escribir datos
+      var valores = [cols].concat((filas||[]).map(function(f) {
+        return cols.map(function(c) { return encode(f[c]); });
+      }));
+      var url = API_BASE + '/values/' + encodeURIComponent(nombre) +
+        '?valueInputOption=RAW&key=' + API_KEY;
+      await fetch(url, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ range: nombre, values: valores }),
+      });
+    } catch(e) {
+      console.warn('GSDB crearHoja:', e.message);
+    }
+  }
+
+  // ── INICIALIZAR HOJAS ─────────────────────────────────────────────────────
+
+  async function init() {
+    // Verificar conectividad
+    try {
+      var url = API_BASE + '?fields=sheets.properties.title&key=' + API_KEY;
+      var r   = await fetch(url);
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      var data = await r.json();
+      var hojasExistentes = (data.sheets || []).map(function(s) { return s.properties.title; });
+
+      // Crear hojas que falten
+      for (var key in HOJAS) {
+        var nombre = HOJAS[key].nombre;
+        if (!hojasExistentes.includes(nombre)) {
+          await crearHoja(nombre, HOJAS[key].cols, []);
+        }
+      }
+      _online = true;
+      _actualizarIndicador(true);
+    } catch(e) {
+      console.warn('GSDB init: sin conexión, usando localStorage.', e.message);
+      _online = false;
+      _actualizarIndicador(false);
+    }
+  }
+
+  var _online = false;
+
+  function _actualizarIndicador(online) {
+    var el = document.getElementById('db-status');
+    if (!el) return;
+    el.innerHTML = online
+      ? '<i class="ti ti-cloud-check" style="color:var(--green);font-size:14px"></i>'
+      : '<i class="ti ti-cloud-off" style="color:var(--amber);font-size:14px"></i>';
+    el.title = online ? 'Conectado a Google Sheets' : 'Sin conexión — datos guardados localmente';
+  }
+
+  // ── API PÚBLICA ───────────────────────────────────────────────────────────
+
+  return {
+
+    init: init,
+    online: function() { return _online; },
+
+    // PROYECTOS
+    getProyectos: async function() {
+      var remote = await leer('proyectos');
+      if (remote.length) return remote;
+      try { return JSON.parse(localStorage.getItem('solarops_proyectos') || '[]'); } catch(e) { return []; }
+    },
+
+    guardarProyectos: async function(proyectos) {
+      localStorage.setItem('solarops_proyectos', JSON.stringify(proyectos));
+      await escribir('proyectos', proyectos);
+    },
+
+    // TRABAJADORES
+    getTrabajadores: async function(proyectoId) {
+      var todos = await leer('trabajadores');
+      return todos.filter(function(t) { return String(t.proyectoId) === String(proyectoId); });
+    },
+
+    guardarTrabajadores: async function(proyectoId, trabajadores) {
+      var todos = await leer('trabajadores');
+      // Reemplazar los del proyecto actual
+      todos = todos.filter(function(t) { return String(t.proyectoId) !== String(proyectoId); });
+      todos = todos.concat(trabajadores.map(function(t) {
+        return Object.assign({}, t, { proyectoId: proyectoId });
+      }));
+      await escribir('trabajadores', todos);
+    },
+
+    // SUBCONTRATOS
+    getSubcontratos: async function(proyectoId) {
+      var todos = await leer('subcontratos');
+      return todos.filter(function(s) { return String(s.proyectoId) === String(proyectoId); });
+    },
+
+    guardarSubcontratos: async function(proyectoId, subcontratos) {
+      var todos = await leer('subcontratos');
+      todos = todos.filter(function(s) { return String(s.proyectoId) !== String(proyectoId); });
+      todos = todos.concat(subcontratos.map(function(s) {
+        return Object.assign({}, s, { proyectoId: proyectoId });
+      }));
+      await escribir('subcontratos', todos);
+    },
+
+    // PROTOCOLOS
+    getProtocolos: async function(proyectoId) {
+      var todos = await leer('protocolos');
+      return todos.filter(function(p) { return String(p.proyectoId) === String(proyectoId); });
+    },
+
+    guardarProtocolo: async function(proyectoId, protocolo) {
+      var todos = await leer('protocolos');
+      var idx = todos.findIndex(function(p) {
+        return String(p.proyectoId) === String(proyectoId) && p.id === protocolo.id;
+      });
+      var item = Object.assign({}, protocolo, { proyectoId: proyectoId });
+      if (idx >= 0) todos[idx] = item; else todos.push(item);
+      await escribir('protocolos', todos);
+    },
+
+  };
+
+})();
+
+// Inicializar al cargar la página
+(function(){
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function(){ GSDB.init(); });
+  } else {
+    GSDB.init();
+  }
+})();
+
+</script>
+</head>
+<body>
+
+<!-- CONFIRM ELIMINAR -->
+<div class="confirm-overlay" id="confirm-overlay">
+  <div class="confirm-box">
+    <div class="confirm-icon"><i class="ti ti-trash"></i></div>
+    <div style="font-size:16px;font-weight:600;margin-bottom:8px">¿Eliminar proyecto?</div>
+    <div style="font-size:13px;color:var(--text2);margin-bottom:20px;line-height:1.5">Se eliminará <strong id="confirm-name"></strong> y toda su documentación. Esta acción no se puede deshacer.</div>
+    <div style="display:flex;gap:10px;justify-content:center">
+      <button class="btn btn-outline" onclick="cerrarConfirm()">Cancelar</button>
+      <button class="btn" style="background:var(--red);color:#fff;border-color:var(--red)" onclick="confirmarEliminar()"><i class="ti ti-trash"></i>Eliminar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CREAR / EDITAR PROYECTO -->
+<div class="overlay" id="overlay-crear">
+  <div class="modal">
+    <div class="modal-top">
+      <i class="ti ti-solar-panel" style="font-size:18px;color:var(--c2)"></i>
+      <div class="modal-title" id="modal-title-txt">Nuevo proyecto</div>
+      <button class="modal-close" onclick="cerrarCrear()"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="fsec">
+        <div class="fsec-hdr"><i class="ti ti-info-circle"></i>Datos del proyecto</div>
+        <div class="fsec-body">
+          <div class="fg" id="fg-nombre"><label>Nombre <span class="req">*</span></label><input type="text" id="f-nombre" placeholder="Ej: Planta Solar Norte" oninput="fval('nombre')"><div class="err-msg">El nombre es obligatorio</div></div>
+          <div class="g2">
+            <div class="fg"><label>Código interno</label><input type="text" id="f-codigo" placeholder="Auto-generado si se deja vacío"><div class="hint">Ej: PY-2025-001</div></div>
+            <div class="fg" id="fg-kwp"><label>Potencia (kWp) <span class="req">*</span></label><input type="number" id="f-kwp" placeholder="Ej: 850" min="1" oninput="fval('kwp')"><div class="err-msg">Ingresa la potencia</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="fsec">
+        <div class="fsec-hdr"><i class="ti ti-building"></i>Cliente</div>
+        <div class="fsec-body">
+          <div class="g2">
+            <div class="fg" id="fg-cliente"><label>Nombre del cliente <span class="req">*</span></label><input type="text" id="f-cliente" placeholder="Ej: Empresa Cliente S.A." oninput="fval('cliente')"><div class="err-msg">El cliente es obligatorio</div></div>
+            <div class="fg"><label>RUT</label><input type="text" id="f-rut" placeholder="Ej: 76.000.000-0"></div>
+          </div>
+          <div class="g2">
+            <div class="fg"><label>Región</label>
+              <select id="f-region">
+                <option value="">Seleccionar...</option>
+                <option>Región de Arica y Parinacota</option><option>Región de Tarapacá</option><option>Región de Antofagasta</option><option>Región de Atacama</option><option>Región de Coquimbo</option><option>Región de Valparaíso</option><option>Región Metropolitana de Santiago</option><option>Región del Libertador Gral. B. O'Higgins</option><option>Región del Maule</option><option>Región del Ñuble</option><option>Región del Biobío</option><option>Región de La Araucanía</option><option>Región de Los Ríos</option><option>Región de Los Lagos</option><option>Región de Aysén del Gral. C. Ibáñez del Campo</option><option>Región de Magallanes y de la Antártica Chilena</option>
+              </select>
+            </div>
+            <div class="fg"><label>Comuna</label><input type="text" id="f-comuna" placeholder="Ej: Copiapó"></div>
+          </div>
+          <div class="fg"><label>Jefe de Proyecto</label><input type="text" id="f-jp" placeholder="Ej: Juan González"><div class="hint">Puedes asignar más miembros desde la vista del proyecto.</div></div>
+        </div>
+      </div>
+      <div class="fsec">
+        <div class="fsec-hdr"><i class="ti ti-calendar"></i>Fechas del contrato</div>
+        <div class="fsec-body">
+          <div class="g3">
+            <div class="fg" id="fg-inicio"><label>Fecha inicio <span class="req">*</span></label><input type="date" id="f-inicio" oninput="fval('inicio');calcDur()"><div class="err-msg">Requerida</div></div>
+            <div class="fg" id="fg-termino"><label>Fecha término <span class="req">*</span></label><input type="date" id="f-termino" oninput="fval('termino');calcDur()"><div class="err-msg">Requerida</div></div>
+            <div class="fg"><label>Duración</label><input type="text" id="f-duracion" readonly placeholder="Auto"><div class="hint">Días corridos</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="fsec">
+        <div class="fsec-hdr"><i class="ti ti-category"></i>Tipo de proyecto <span style="font-size:9px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--text3)">(selección múltiple)</span></div>
+        <div class="fsec-body">
+          <div class="tipo-grid">
+            <div class="tipo-opt" id="f-tipo-techo" onclick="toggleTipo('techo')"><div class="tipo-icon">🏠</div><div class="tipo-nm">Techo</div><div class="tipo-ds">Instalación sobre estructura de techo</div><div class="tipo-ck" id="fck-techo"></div></div>
+            <div class="tipo-opt" id="f-tipo-piso" onclick="toggleTipo('piso')"><div class="tipo-icon">🌿</div><div class="tipo-nm">Piso</div><div class="tipo-ds">Terreno con estructura hincada o anclada</div><div class="tipo-ck" id="fck-piso"></div></div>
+            <div class="tipo-opt" id="f-tipo-flotante" onclick="toggleTipo('flotante')"><div class="tipo-icon">💧</div><div class="tipo-nm">Flotante</div><div class="tipo-ds">Sobre cuerpo de agua con plataforma</div><div class="tipo-ck" id="fck-flotante"></div></div>
+          </div>
+          <div class="tipo-err" id="f-tipo-err">Selecciona al menos un tipo</div>
+          <div class="hinca-sec" id="f-hinca-sec">
+            <div style="flex:1"><div style="font-size:13px;font-weight:500">¿El proyecto usa hincadora?</div><div style="font-size:11px;color:var(--text3)">Activa el checklist HSEC-023</div></div>
+            <label class="toggle-sw"><input type="checkbox" id="f-hinca"><div class="toggle-track"></div></label>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <span style="font-size:11px;color:var(--text3)"><span style="color:var(--red)">*</span> Campos obligatorios</span>
+      <button class="btn btn-outline" onclick="cerrarCrear()">Cancelar</button>
+      <button class="btn btn-primary" onclick="crearProyecto()"><i class="ti ti-plus"></i><span id="btn-crear-txt">Crear proyecto</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- USER MENU -->
+<div id="user-menu">
+  <div style="padding:14px 16px;background:var(--surface2);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px">
+    <div id="um-avatar" style="width:36px;height:36px;border-radius:50%;background:var(--c2);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0"></div>
+    <div><div id="um-nombre" style="font-size:13px;font-weight:600;color:var(--text1)"></div><div id="um-cargo" style="font-size:11px;color:var(--text3)"></div></div>
+  </div>
+  <div style="padding:6px">
+    <div class="um-item"><i class="ti ti-user" style="font-size:15px"></i>Mi perfil</div>
+    <div class="um-item"><i class="ti ti-settings" style="font-size:15px"></i>Configuración</div>
+    <div class="um-sep"></div>
+    <div class="um-item" style="color:var(--red)" onclick="cerrarSesion()"><i class="ti ti-logout" style="font-size:15px"></i>Cerrar sesión</div>
+  </div>
+</div>
+
+<div class="topbar">
+  <div class="logo-box">S</div>
+  <span class="logo-name">SolarOps</span>
+  <div class="topbar-sep"></div>
+  <span style="font-size:12px;color:rgba(255,255,255,.7)">Geom Industrial SpA</span>
+  <div class="topbar-right">
+    <span style="font-size:12px;color:rgba(255,255,255,.6)" id="tb-user-name"></span>
+    <div class="tb-avatar" id="tb-avatar" onclick="toggleUserMenu()">AU</div>
+  </div>
+</div>
+
+<div class="layout">
+  <nav class="sidebar">
+    <div class="sb-icon active" title="Proyectos"><i class="ti ti-solar-panel"></i></div>
+    <div class="sb-icon" title="Reportes"><i class="ti ti-chart-bar"></i></div>
+    <div class="sb-icon" style="margin-top:auto" title="Configuración"><i class="ti ti-settings"></i></div>
+    <div class="sb-icon" title="Mi perfil"><i class="ti ti-user-circle"></i></div>
+  </nav>
+  <main class="main">
+    <div class="kpi-row">
+      <div class="kpi"><div class="kpi-icon ki-blue"><i class="ti ti-solar-panel"></i></div><div><div class="kpi-val" id="kpi-activos">0</div><div class="kpi-lbl">Proyectos activos</div></div></div>
+      <div class="kpi"><div class="kpi-icon ki-green"><i class="ti ti-bolt"></i></div><div><div class="kpi-val" id="kpi-kwp">0</div><div class="kpi-lbl">Potencia total (kWp)</div></div></div>
+      <div class="kpi"><div class="kpi-icon ki-amber"><i class="ti ti-chart-pie"></i></div><div><div class="kpi-val" id="kpi-avance">0%</div><div class="kpi-lbl">Avance doc. promedio</div></div></div>
+      <div class="kpi"><div class="kpi-icon ki-red"><i class="ti ti-alert-triangle"></i></div><div><div class="kpi-val" id="kpi-alertas">0</div><div class="kpi-lbl">Con alertas</div></div></div>
+    </div>
+    <div class="toolbar">
+      <div class="search-box"><i class="ti ti-search"></i><input type="text" id="search-input" placeholder="Buscar proyecto..." oninput="renderTabla()"></div>
+      <select class="filter-sel" id="filter-estado" onchange="renderTabla()"><option value="">Todos los estados</option><option value="Activo">Activo</option><option value="Pausado">Pausado</option></select>
+      <button class="btn btn-primary" onclick="abrirCrear()"><i class="ti ti-plus"></i>Nuevo proyecto</button>
+      <button class="btn btn-danger-outline" onclick="resetearDatos()" title="Limpiar todos los datos y empezar de cero"><i class="ti ti-refresh"></i>Resetear datos</button>
+    </div>
+    <div class="card">
+      <div class="card-hdr"><i class="ti ti-list" style="font-size:16px;color:var(--text3)"></i><span class="card-title">Proyectos</span><span id="tabla-count" style="font-size:12px;color:var(--text3)"></span></div>
+      <div class="table-wrap">
+        <table class="proj-table">
+          <thead><tr><th>Proyecto</th><th>Cliente</th><th>Tipo</th><th style="width:70px">kWp</th><th style="width:90px">Estado</th><th style="width:140px">Avance doc.</th><th style="width:90px">Acciones</th></tr></thead>
+          <tbody id="tabla-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+// ── SESIÓN ──────────────────────────────────────────────
+(function(){
+  try{
+    var u=JSON.parse(sessionStorage.getItem('solarops_user')||localStorage.getItem('solarops_user')||'null');
+    if(!u){window.location.href='login.html';return;}
+    document.getElementById('tb-user-name').textContent=u.nombre;
+    var av=document.getElementById('tb-avatar');av.textContent=u.initials||'AU';av.style.background=u.color||'#FC6600';
+    document.getElementById('um-avatar').textContent=u.initials||'AU';document.getElementById('um-avatar').style.background=u.color||'#FC6600';
+    document.getElementById('um-nombre').textContent=u.nombre;document.getElementById('um-cargo').textContent=u.cargo||u.rol||'';
+  }catch(e){window.location.href='login.html';}
+})();
+function cerrarSesion(){try{localStorage.removeItem('solarops_user');sessionStorage.removeItem('solarops_user');}catch(e){}window.location.href='login.html';}
+function toggleUserMenu(){var m=document.getElementById('user-menu');m.style.display=m.style.display==='block'?'none':'block';}
+document.addEventListener('click',function(e){var m=document.getElementById('user-menu');var av=document.getElementById('tb-avatar');if(m&&av&&!m.contains(e.target)&&!av.contains(e.target))m.style.display='none';});
+
+// ── DATOS ───────────────────────────────────────────────
+function cargarDatos(){try{var s=localStorage.getItem('solarops_proyectos');if(s!==null)return JSON.parse(s);}catch(e){}return[];}
+async function cargarDatosRemoto(){
+  try{
+    var remote = await GSDB.getProyectos();
+    if(remote&&remote.length){
+      proyectos=remote;
+      nextId=Math.max.apply(null,remote.map(function(p){return p.id||0;}))+1;
+      localStorage.setItem('solarops_proyectos',JSON.stringify(remote));
+      renderProyectos();
+    }
+  }catch(e){console.warn('GSDB cargar:',e);}
+}
+function guardarDatos(){
+  try{localStorage.setItem('solarops_proyectos',JSON.stringify(proyectos));localStorage.setItem('solarops_nextId',String(nextId));localStorage.setItem('solarops_nextCodigo',String(nextCodigo));}catch(e){}
+  GSDB.guardarProyectos(proyectos).catch(function(e){console.warn('GSDB guardar:',e);});
+}
+var proyectos=cargarDatos();
+setTimeout(cargarDatosRemoto, 1500); // Sincronizar con Google Sheets
+var nextId=parseInt(localStorage.getItem('solarops_nextId')||'1');
+var nextCodigo=parseInt(localStorage.getItem('solarops_nextCodigo')||'1');
+
+// ── RENDER ──────────────────────────────────────────────
+function renderTabla(){
+  var q=document.getElementById('search-input').value.toLowerCase();
+  var est=document.getElementById('filter-estado').value;
+  var filtrados=proyectos.filter(function(p){
+    var mQ=!q||p.nombre.toLowerCase().includes(q)||p.cliente.toLowerCase().includes(q)||(p.codigo||'').toLowerCase().includes(q);
+    var mE=!est||p.estado===est;
+    return mQ&&mE;
+  });
+  document.getElementById('tabla-count').textContent=filtrados.length+' proyecto'+(filtrados.length!==1?'s':'');
+  var tbody=document.getElementById('tabla-body');
+  if(filtrados.length===0){
+    tbody.innerHTML='<tr><td colspan="7"><div class="empty-state"><div class="empty-icon"><i class="ti ti-solar-panel"></i></div><div class="empty-title">'+(proyectos.length===0?'Sin proyectos':'Sin resultados')+'</div><div class="empty-sub">'+(proyectos.length===0?'Crea el primer proyecto con el botón de arriba':'Intenta con otro término o filtro')+'</div>'+(proyectos.length===0?'<button class="btn btn-primary" onclick="abrirCrear()"><i class="ti ti-plus"></i>Nuevo proyecto</button>':'')+'</div></td></tr>';
+  }else{
+    tbody.innerHTML=filtrados.map(function(p){
+      var pct=p.avance||0;
+      var color=pct>=70?'var(--green)':pct>=40?'var(--amber)':'var(--red)';
+      var stCls=p.estado==='Activo'?'sb-active':'sb-paused';
+      var stIcon=p.estado==='Activo'?'ti-circle-check':'ti-pause';
+      var tipos=(p.tipos||[]).map(function(t){return'<span class="tipo-badge tb-'+t.toLowerCase()+'">'+t+'</span>';}).join(' ');
+      return'<tr>'+
+        '<td><div class="proj-name" onclick="abrirProyecto('+p.id+')">'+p.nombre+'</div><div class="proj-code">'+(p.codigo||'')+'</div></td>'+
+        '<td style="font-size:12px;color:var(--text2)">'+(p.cliente||'—')+'</td>'+
+        '<td><div style="display:flex;gap:3px;flex-wrap:wrap">'+tipos+'</div></td>'+
+        '<td style="font-weight:500">'+(p.kwp||'—')+'</td>'+
+        '<td><span class="status-badge '+stCls+'"><i class="ti '+stIcon+'" style="font-size:10px"></i> '+p.estado+'</span></td>'+
+        '<td><div class="prog-wrap"><div class="prog-bg"><div class="prog-fill" style="width:'+pct+'%;background:'+color+'"></div></div><span class="prog-pct" style="color:'+color+'">'+pct+'%</span></div></td>'+
+        '<td><div class="action-cell">'+
+          '<button class="icon-btn" title="Ver proyecto" onclick="abrirProyecto('+p.id+')"><i class="ti ti-eye"></i></button>'+
+          '<button class="icon-btn" title="Editar proyecto" onclick="editarProyecto('+p.id+')"><i class="ti ti-pencil"></i></button>'+
+          '<button class="icon-btn del" title="Eliminar proyecto" onclick="pedirEliminar('+p.id+')"><i class="ti ti-trash"></i></button>'+
+        '</div></td>'+
+      '</tr>';
+    }).join('');
+  }
+  renderKPIs(proyectos);
+}
+
+function renderKPIs(lista){
+  var activos=lista.filter(function(p){return p.estado==='Activo';}).length;
+  var kwpTotal=lista.reduce(function(s,p){return s+(p.kwp||0);},0);
+  var avgAvance=lista.length?Math.round(lista.reduce(function(s,p){return s+(p.avance||0);},0)/lista.length):0;
+  var conAlerta=lista.filter(function(p){return p.alerta&&p.alerta!=='none';}).length;
+  document.getElementById('kpi-activos').textContent=activos;
+  document.getElementById('kpi-kwp').textContent=kwpTotal.toLocaleString('es-CL');
+  document.getElementById('kpi-avance').textContent=avgAvance+'%';
+  document.getElementById('kpi-alertas').textContent=conAlerta;
+}
+
+// ── NAVEGACIÓN ──────────────────────────────────────────
+function abrirProyecto(id){try{localStorage.setItem('solarops_proyecto_activo',String(id));}catch(e){}window.location.href='proyecto.html';}
+
+// ── ELIMINAR ────────────────────────────────────────────
+var pendingDeleteId=null;
+function pedirEliminar(id){
+  pendingDeleteId=id;
+  var p=proyectos.find(function(x){return x.id===id;});
+  document.getElementById('confirm-name').textContent=p?p.nombre:'este proyecto';
+  document.getElementById('confirm-overlay').classList.add('show');
+}
+function cerrarConfirm(){document.getElementById('confirm-overlay').classList.remove('show');pendingDeleteId=null;}
+function confirmarEliminar(){
+  if(pendingDeleteId===null)return;
+  proyectos=proyectos.filter(function(p){return p.id!==pendingDeleteId;});
+  guardarDatos();cerrarConfirm();renderTabla();
+}
+document.getElementById('confirm-overlay').addEventListener('click',function(e){if(e.target===this)cerrarConfirm();});
+
+// ── RESET ───────────────────────────────────────────────
+function resetearDatos(){
+  if(!confirm('¿Seguro que quieres eliminar TODOS los proyectos y empezar de cero?\nEsta acción no se puede deshacer.'))return;
+  try{localStorage.removeItem('solarops_proyectos');localStorage.removeItem('solarops_nextId');localStorage.removeItem('solarops_nextCodigo');}catch(e){}
+  proyectos=[];nextId=1;nextCodigo=1;renderTabla();
+}
+
+// ── CREAR / EDITAR ──────────────────────────────────────
+var mTipos=[];
+var editingId=null;
+
+function abrirCrear(){
+  editingId=null;resetForm();
+  document.getElementById('modal-title-txt').textContent='Nuevo proyecto';
+  document.getElementById('btn-crear-txt').textContent='Crear proyecto';
+  document.getElementById('overlay-crear').classList.add('show');
+  document.body.style.overflow='hidden';
+}
+function cerrarCrear(){
+  document.getElementById('overlay-crear').classList.remove('show');
+  document.body.style.overflow='';
+  editingId=null;
+  document.getElementById('modal-title-txt').textContent='Nuevo proyecto';
+  document.getElementById('btn-crear-txt').textContent='Crear proyecto';
+}
+document.getElementById('overlay-crear').addEventListener('click',function(e){if(e.target===this)cerrarCrear();});
+
+function editarProyecto(id){
+  var p=proyectos.find(function(x){return x.id===id;});
+  if(!p)return;
+  editingId=id;resetForm();
+  document.getElementById('f-nombre').value=p.nombre||'';
+  document.getElementById('f-codigo').value=p.codigo||'';
+  document.getElementById('f-kwp').value=p.kwp||'';
+  document.getElementById('f-cliente').value=p.cliente||'';
+  document.getElementById('f-rut').value=p.rut||'';
+  document.getElementById('f-region').value=p.region||'';
+  document.getElementById('f-comuna').value=p.comuna||'';
+  document.getElementById('f-jp').value=p.jp||'';
+  document.getElementById('f-inicio').value=p.inicio||'';
+  document.getElementById('f-termino').value=p.termino||'';
+  if(p.inicio&&p.termino)calcDur();
+  (p.tipos||[]).forEach(function(t){toggleTipo(t.toLowerCase());});
+  document.getElementById('f-hinca').checked=!!p.hincadora;
+  document.getElementById('modal-title-txt').textContent='Editar proyecto';
+  document.getElementById('btn-crear-txt').textContent='Guardar cambios';
+  document.getElementById('overlay-crear').classList.add('show');
+  document.body.style.overflow='hidden';
+}
+
+function toggleTipo(t){
+  var idx=mTipos.indexOf(t);
+  if(idx>-1){mTipos.splice(idx,1);document.getElementById('f-tipo-'+t).className='tipo-opt';document.getElementById('fck-'+t).innerHTML='';}
+  else{mTipos.push(t);document.getElementById('f-tipo-'+t).className='tipo-opt sel-'+t;document.getElementById('fck-'+t).innerHTML='<i class="ti ti-check"></i>';}
+  document.getElementById('f-hinca-sec').classList.toggle('show',mTipos.includes('piso'));
+  document.getElementById('f-tipo-err').classList.remove('show');
+}
+
+function calcDur(){
+  var i=document.getElementById('f-inicio').value,t=document.getElementById('f-termino').value;
+  if(i&&t){var d=Math.round((new Date(t)-new Date(i))/86400000);document.getElementById('f-duracion').value=d>0?d+' días corridos':'';}
+}
+
+function fval(id){
+  var el=document.getElementById('f-'+id),fg=document.getElementById('fg-'+id);
+  if(!fg||!el)return true;
+  var ok=el.value.trim()!=='';
+  fg.classList.toggle('has-err',!ok);
+  if(ok)el.classList.add('filled');
+  return ok;
+}
+
+function crearProyecto(){
+  var ok=true;
+  if(!fval('nombre'))ok=false;
+  if(!fval('kwp'))ok=false;
+  if(!fval('cliente'))ok=false;
+  if(!fval('inicio'))ok=false;
+  if(!fval('termino'))ok=false;
+  if(mTipos.length===0){document.getElementById('f-tipo-err').classList.add('show');ok=false;}
+  if(!ok)return;
+  var nombre=document.getElementById('f-nombre').value.trim();
+  var codigo=document.getElementById('f-codigo').value.trim()||('PY-'+new Date().getFullYear()+'-'+String(nextCodigo).padStart(3,'0'));
+  var kwp=parseInt(document.getElementById('f-kwp').value)||0;
+  var cliente=document.getElementById('f-cliente').value.trim();
+  var rut=document.getElementById('f-rut').value.trim();
+  var region=document.getElementById('f-region').value;
+  var comuna=document.getElementById('f-comuna').value.trim();
+  var jp=document.getElementById('f-jp').value.trim();
+  var inicio=document.getElementById('f-inicio').value;
+  var termino=document.getElementById('f-termino').value;
+  var hinca=document.getElementById('f-hinca').checked;
+  var tipos=mTipos.map(function(t){return t.charAt(0).toUpperCase()+t.slice(1);});
+
+  if(editingId!==null){
+    var idx=proyectos.findIndex(function(x){return x.id===editingId;});
+    if(idx!==-1){
+      Object.assign(proyectos[idx],{nombre:nombre,codigo:codigo,kwp:kwp,cliente:cliente,rut:rut,region:region,comuna:comuna,jp:jp,inicio:inicio,termino:termino,hincadora:hinca,tipos:tipos});
+    }
+  }else{
+    nextCodigo++;
+    proyectos.push({id:nextId++,nombre:nombre,codigo:codigo,cliente:cliente,rut:rut,region:region,comuna:comuna,kwp:kwp,jp:jp,estado:'Activo',tipos:tipos,hincadora:hinca,avance:0,alerta:'none',inicio:inicio,termino:termino});
+  }
+  guardarDatos();cerrarCrear();renderTabla();
+}
+
+function resetForm(){
+  mTipos=[];
+  ['nombre','kwp','cliente','inicio','termino'].forEach(function(id){var el=document.getElementById('f-'+id);if(el){el.value='';el.classList.remove('filled');}var fg=document.getElementById('fg-'+id);if(fg)fg.classList.remove('has-err');});
+  ['codigo','rut','comuna','jp'].forEach(function(id){var el=document.getElementById('f-'+id);if(el)el.value='';});
+  document.getElementById('f-region').value='';
+  document.getElementById('f-duracion').value='';
+  document.getElementById('f-hinca').checked=false;
+  document.getElementById('f-hinca-sec').classList.remove('show');
+  ['techo','piso','flotante'].forEach(function(t){document.getElementById('f-tipo-'+t).className='tipo-opt';document.getElementById('fck-'+t).innerHTML='';});
+  document.getElementById('f-tipo-err').classList.remove('show');
+}
+
+// Init
+renderTabla();
+</script>
+</body>
+</html>

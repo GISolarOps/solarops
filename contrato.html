@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SolarOps — Contrato</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--c1:#254766;--c2:#FC6600;--c4:#F2EDDD;--bg:#f5f7fa;--surface:#fff;--surface2:#f9fafb;--border:#e2e8f0;--border2:#cbd5e1;--text1:#1a2836;--text2:#4a5568;--text3:#8e9aab;--green:#16a34a;--greenbg:#dcfce7;--greenbdr:#86efac;--amber:#d97706;--amberbg:#fef3c7;--red:#dc2626;--redbg:#fee2e2;--redbdr:#fca5a5;--blue:#0369a1;--bluebg:#e0f2fe;--bluebdr:#7dd3fc;--radius:8px;--radius-sm:5px;--radius-lg:12px;--shadow:0 1px 3px rgba(0,0,0,.08)}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text1);min-height:100vh;font-size:13px}
+.topbar{background:var(--c1);padding:0 24px;height:52px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:50;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.logo-box{width:32px;height:32px;background:var(--c2);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:#fff}
+.logo-name{font-size:15px;font-weight:600;color:#fff}.topbar-sep{width:1px;height:24px;background:rgba(255,255,255,.2)}
+.back-btn{display:flex;align-items:center;gap:5px;color:rgba(255,255,255,.7);font-size:12px;text-decoration:none;transition:color .12s}.back-btn:hover{color:#fff}
+.tb-mod{font-size:13px;color:#fff;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:300px}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.tb-avatar{width:32px;height:32px;border-radius:50%;background:var(--c2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff}
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:220px;min-width:220px;background:var(--surface);border-right:1px solid var(--border);overflow-y:auto;position:sticky;top:52px;height:calc(100vh - 52px)}
+.sb-proj{padding:14px 16px;border-bottom:1px solid var(--border)}.sb-proj-name{font-size:13px;font-weight:600;color:var(--text1);margin-bottom:2px}.sb-proj-code{font-size:10px;color:var(--text3)}
+.sb-section{padding:8px 16px 4px;font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.8px;margin-top:4px}
+.sb-item{display:flex;align-items:center;gap:8px;padding:8px 16px;cursor:pointer;font-size:12px;color:var(--text2);border-left:3px solid transparent;transition:all .12s}
+.sb-item:hover{background:var(--surface2)}.sb-item.active{background:#eef4ff;color:var(--c1);font-weight:500;border-left-color:var(--c2)}
+.sb-dot{width:7px;height:7px;min-width:7px;border-radius:50%}.dot-ok{background:var(--green)}.dot-warn{background:var(--amber)}.dot-empty{background:var(--border2)}
+.main{flex:1;padding:20px 24px;display:flex;flex-direction:column;gap:14px;overflow-y:auto;min-width:0}
+.stats-row{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px 16px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow)}
+.si{width:38px;height:38px;min-width:38px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:18px}
+.si-blue{background:var(--bluebg);color:var(--blue)}.si-orange{background:#fff0e6;color:var(--c2)}.si-amber{background:var(--amberbg);color:var(--amber)}
+.stat-val{font-size:22px;font-weight:600}.stat-lbl{font-size:11px;color:var(--text3);margin-top:2px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow)}
+.card-hdr{padding:11px 16px;background:var(--c4);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card-title{font-size:11px;font-weight:700;color:var(--text1);text-transform:uppercase;letter-spacing:.8px;flex:1}
+.card-body{padding:14px;display:flex;flex-direction:column;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface);color:var(--text2);font-size:12px;cursor:pointer;font-family:inherit;transition:all .12s}
+.btn.primary{background:var(--c1);color:#fff;border-color:var(--c1)}.btn.sm{padding:5px 11px;font-size:11px}
+.icon-btn{width:30px;height:30px;min-width:30px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text3);font-size:14px;transition:all .12s}
+.icon-btn:hover{background:var(--bluebg);border-color:var(--bluebdr);color:var(--blue)}.icon-btn.danger:hover{background:var(--redbg);border-color:var(--redbdr);color:var(--red)}
+.doc-item{display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface2);margin-bottom:8px;transition:all .12s}
+.doc-item:hover{background:var(--surface)}.file-icon{width:36px;height:36px;min-width:36px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:17px}
+.fi-pdf{background:var(--redbg);color:var(--red)}.fi-word{background:#dbeafe;color:#1d4ed8}.fi-xls{background:var(--greenbg);color:var(--green)}.fi-generic{background:var(--bluebg);color:var(--blue)}
+.doc-info{flex:1;min-width:0}.doc-name{font-size:13px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.doc-meta{font-size:11px;color:var(--text3);margin-top:2px}
+.doc-actions{display:flex;gap:5px;flex-shrink:0}
+.upload-area{display:flex;align-items:center;gap:10px;padding:10px 14px;border:1.5px dashed var(--border2);border-radius:var(--radius-sm);cursor:pointer;transition:all .12s;background:var(--surface)}
+.upload-area:hover{border-color:var(--c1);background:#f0f7ff}
+.ua-icon{width:32px;height:32px;min-width:32px;border-radius:var(--radius-sm);background:var(--bluebg);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;transition:all .12s}
+.upload-area:hover .ua-icon{background:var(--c1);color:#fff}.ua-txt{font-size:12px;color:var(--text3)}.ua-txt strong{color:var(--c1)}
+.empty-sec{text-align:center;padding:28px 20px;color:var(--text3)}
+.empty-sec i{font-size:30px;display:block;margin-bottom:8px;opacity:.3}.empty-sec p{font-size:12px}
+.gtip{position:fixed;background:#1a2836;color:#fff;font-size:11px;padding:5px 9px;border-radius:5px;pointer-events:none;opacity:0;transition:opacity .12s;z-index:9999;white-space:nowrap}
+.gtip.show{opacity:1}.gtip::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:4px solid transparent;border-top-color:#1a2836}
+@media(max-width:900px){.sidebar{display:none}.stats-row{grid-template-columns:1fr}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<!-- SolarOps DB — Google Sheets -->
+<script>
+// ── SOLAROPS DB — Google Sheets ──────────────────────────────────────────────
+// Guarda y lee datos en Google Sheets como base de datos compartida.
+// Todos los usuarios ven los mismos datos en tiempo real.
+
+var GSDB = (function(){
+
+  var SHEET_ID  = '14z-KMYsZbbZ1OJ4OlDYX_oGDjWGthEM2kzvaDyWWbfg';
+  var API_KEY   = 'AIzaSyAP3rDnjcGSW63B1R-IL0BYCKK-RGYx9ow';
+  var API_BASE  = 'https://sheets.googleapis.com/v4/spreadsheets/' + SHEET_ID;
+
+  // Hojas del spreadsheet
+  var HOJAS = {
+    proyectos:    { nombre: 'Proyectos',    cols: ['id','codigo','nombre','cliente','rut','region','comuna','kwp','jp','tipos','hincadora','fechaInicio','fechaTermino','estado','supervisor_hsec','supervisor_fv','equipo_extra'] },
+    trabajadores: { nombre: 'Trabajadores', cols: ['id','proyectoId','nombre','cargo','tipos','estado','modulo'] },
+    subcontratos: { nombre: 'Subcontratos', cols: ['id','proyectoId','tipo','tipoLabel','nombre','rut','desc'] },
+    protocolos:   { nombre: 'Protocolos',   cols: ['id','proyectoId','codigo','nombre','estado','firmaSuper','fechaFirmaSuper','firmaJP','fechaFirmaJP','datos'] },
+  };
+
+  // ── HELPERS ───────────────────────────────────────────────────────────────
+
+  function encode(val) {
+    if (val === null || val === undefined) return '';
+    if (typeof val === 'object') return JSON.stringify(val);
+    return String(val);
+  }
+
+  function decode(val, col) {
+    if (!val && val !== 0) return '';
+    // Detectar JSON
+    if (typeof val === 'string' && (val.startsWith('{') || val.startsWith('['))) {
+      try { return JSON.parse(val); } catch(e) {}
+    }
+    return val;
+  }
+
+  function rowToObj(headers, row) {
+    var obj = {};
+    headers.forEach(function(h, i) {
+      obj[h] = decode(row[i] !== undefined ? row[i] : '');
+    });
+    return obj;
+  }
+
+  function objToRow(cols, obj) {
+    return cols.map(function(c) { return encode(obj[c]); });
+  }
+
+  // ── LEER HOJA ─────────────────────────────────────────────────────────────
+
+  async function leer(hoja) {
+    var nombre = HOJAS[hoja].nombre;
+    try {
+      var url = API_BASE + '/values/' + encodeURIComponent(nombre) + '?key=' + API_KEY;
+      var r = await fetch(url);
+      if (!r.ok) {
+        // Si la hoja no existe aún, retornar vacío
+        if (r.status === 400) return [];
+        throw new Error('HTTP ' + r.status);
+      }
+      var data = await r.json();
+      if (!data.values || data.values.length < 2) return [];
+      var headers = data.values[0];
+      return data.values.slice(1)
+        .filter(function(row) { return row.some(function(c) { return c !== ''; }); })
+        .map(function(row) { return rowToObj(headers, row); });
+    } catch(e) {
+      console.warn('GSDB leer ' + hoja + ':', e.message);
+      // Fallback a localStorage
+      try { return JSON.parse(localStorage.getItem('gsdb_' + hoja) || '[]'); } catch(e2) { return []; }
+    }
+  }
+
+  // ── ESCRIBIR HOJA COMPLETA ────────────────────────────────────────────────
+
+  async function escribir(hoja, filas) {
+    var cfg    = HOJAS[hoja];
+    var nombre = cfg.nombre;
+    var cols   = cfg.cols;
+
+    // Guardar en localStorage como respaldo inmediato
+    try { localStorage.setItem('gsdb_' + hoja, JSON.stringify(filas)); } catch(e) {}
+
+    var valores = [cols].concat(filas.map(function(f) { return objToRow(cols, f); }));
+
+    try {
+      // Primero limpiar la hoja
+      await fetch(API_BASE + '/values/' + encodeURIComponent(nombre) + ':clear?key=' + API_KEY, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+      });
+      // Luego escribir
+      var url = API_BASE + '/values/' + encodeURIComponent(nombre) +
+        '?valueInputOption=RAW&key=' + API_KEY;
+      var r = await fetch(url, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ range: nombre, values: valores }),
+      });
+      if (!r.ok) {
+        var err = await r.json();
+        // Si la hoja no existe, crearla
+        if (err.error && err.error.message && err.error.message.includes('Unable to parse range')) {
+          await crearHoja(nombre, cols, filas);
+          return;
+        }
+        throw new Error('HTTP ' + r.status);
+      }
+    } catch(e) {
+      console.warn('GSDB escribir ' + hoja + ':', e.message);
+    }
+  }
+
+  // ── CREAR HOJA SI NO EXISTE ───────────────────────────────────────────────
+
+  async function crearHoja(nombre, cols, filas) {
+    try {
+      // Agregar hoja
+      await fetch(API_BASE + ':batchUpdate?key=' + API_KEY, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          requests: [{ addSheet: { properties: { title: nombre } } }]
+        }),
+      });
+      // Escribir datos
+      var valores = [cols].concat((filas||[]).map(function(f) {
+        return cols.map(function(c) { return encode(f[c]); });
+      }));
+      var url = API_BASE + '/values/' + encodeURIComponent(nombre) +
+        '?valueInputOption=RAW&key=' + API_KEY;
+      await fetch(url, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ range: nombre, values: valores }),
+      });
+    } catch(e) {
+      console.warn('GSDB crearHoja:', e.message);
+    }
+  }
+
+  // ── INICIALIZAR HOJAS ─────────────────────────────────────────────────────
+
+  async function init() {
+    // Verificar conectividad
+    try {
+      var url = API_BASE + '?fields=sheets.properties.title&key=' + API_KEY;
+      var r   = await fetch(url);
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      var data = await r.json();
+      var hojasExistentes = (data.sheets || []).map(function(s) { return s.properties.title; });
+
+      // Crear hojas que falten
+      for (var key in HOJAS) {
+        var nombre = HOJAS[key].nombre;
+        if (!hojasExistentes.includes(nombre)) {
+          await crearHoja(nombre, HOJAS[key].cols, []);
+        }
+      }
+      _online = true;
+      _actualizarIndicador(true);
+    } catch(e) {
+      console.warn('GSDB init: sin conexión, usando localStorage.', e.message);
+      _online = false;
+      _actualizarIndicador(false);
+    }
+  }
+
+  var _online = false;
+
+  function _actualizarIndicador(online) {
+    var el = document.getElementById('db-status');
+    if (!el) return;
+    el.innerHTML = online
+      ? '<i class="ti ti-cloud-check" style="color:var(--green);font-size:14px"></i>'
+      : '<i class="ti ti-cloud-off" style="color:var(--amber);font-size:14px"></i>';
+    el.title = online ? 'Conectado a Google Sheets' : 'Sin conexión — datos guardados localmente';
+  }
+
+  // ── API PÚBLICA ───────────────────────────────────────────────────────────
+
+  return {
+
+    init: init,
+    online: function() { return _online; },
+
+    // PROYECTOS
+    getProyectos: async function() {
+      var remote = await leer('proyectos');
+      if (remote.length) return remote;
+      try { return JSON.parse(localStorage.getItem('solarops_proyectos') || '[]'); } catch(e) { return []; }
+    },
+
+    guardarProyectos: async function(proyectos) {
+      localStorage.setItem('solarops_proyectos', JSON.stringify(proyectos));
+      await escribir('proyectos', proyectos);
+    },
+
+    // TRABAJADORES
+    getTrabajadores: async function(proyectoId) {
+      var todos = await leer('trabajadores');
+      return todos.filter(function(t) { return String(t.proyectoId) === String(proyectoId); });
+    },
+
+    guardarTrabajadores: async function(proyectoId, trabajadores) {
+      var todos = await leer('trabajadores');
+      // Reemplazar los del proyecto actual
+      todos = todos.filter(function(t) { return String(t.proyectoId) !== String(proyectoId); });
+      todos = todos.concat(trabajadores.map(function(t) {
+        return Object.assign({}, t, { proyectoId: proyectoId });
+      }));
+      await escribir('trabajadores', todos);
+    },
+
+    // SUBCONTRATOS
+    getSubcontratos: async function(proyectoId) {
+      var todos = await leer('subcontratos');
+      return todos.filter(function(s) { return String(s.proyectoId) === String(proyectoId); });
+    },
+
+    guardarSubcontratos: async function(proyectoId, subcontratos) {
+      var todos = await leer('subcontratos');
+      todos = todos.filter(function(s) { return String(s.proyectoId) !== String(proyectoId); });
+      todos = todos.concat(subcontratos.map(function(s) {
+        return Object.assign({}, s, { proyectoId: proyectoId });
+      }));
+      await escribir('subcontratos', todos);
+    },
+
+    // PROTOCOLOS
+    getProtocolos: async function(proyectoId) {
+      var todos = await leer('protocolos');
+      return todos.filter(function(p) { return String(p.proyectoId) === String(proyectoId); });
+    },
+
+    guardarProtocolo: async function(proyectoId, protocolo) {
+      var todos = await leer('protocolos');
+      var idx = todos.findIndex(function(p) {
+        return String(p.proyectoId) === String(proyectoId) && p.id === protocolo.id;
+      });
+      var item = Object.assign({}, protocolo, { proyectoId: proyectoId });
+      if (idx >= 0) todos[idx] = item; else todos.push(item);
+      await escribir('protocolos', todos);
+    },
+
+  };
+
+})();
+
+// Inicializar al cargar la página
+(function(){
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function(){ GSDB.init(); });
+  } else {
+    GSDB.init();
+  }
+})();
+
+</script>
+</head>
+<body>
+<div class="gtip" id="gtip"></div>
+<input type="file" id="__fi" style="display:none">
+
+<div class="topbar">
+  <div class="logo-box">S</div><span class="logo-name">SolarOps</span>
+  <div class="topbar-sep"></div>
+  <a class="back-btn" href="proyecto.html"><i class="ti ti-arrow-left"></i> Proyecto</a>
+  <div class="topbar-sep"></div>
+  <span class="tb-mod" id="tb-mod">Contrato</span>
+  <div class="topbar-right">
+    <span style="font-size:12px;color:rgba(255,255,255,.6)" id="tb-user"></span>
+    <div class="tb-avatar" id="tb-avatar">AU</div>
+  </div>
+</div>
+
+<div class="layout">
+  <nav class="sidebar">
+    <div class="sb-proj"><div class="sb-proj-name" id="sb-proj-name">—</div><div class="sb-proj-code" id="sb-proj-code">—</div></div>
+    <div class="sb-section">Módulos</div>
+    <div class="sb-item" onclick="window.location='proyecto.html'"><span class="sb-dot dot-empty"></span>Resumen del proyecto</div>
+    <div class="sb-item" onclick="window.location='gerencia.html'"><span class="sb-dot dot-warn"></span>Gerencia</div>
+    <div class="sb-item active"><span class="sb-dot dot-ok"></span>Contrato</div>
+    <div class="sb-item" onclick="window.location='ingenieria.html'"><span class="sb-dot dot-warn"></span>Ingeniería</div>
+    <div class="sb-item" onclick="window.location='suministros.html'"><span class="sb-dot dot-warn"></span>Suministros</div>
+    <div class="sb-item" onclick="window.location='hsec.html'"><span class="sb-dot dot-warn"></span>HSEC</div>
+    <div class="sb-item" onclick="window.location='qaqc.html'"><span class="sb-dot dot-warn"></span>QAQC</div>
+  </nav>
+
+  <main class="main">
+    <div class="stats-row">
+      <div class="stat-card"><div class="si si-blue"><i class="ti ti-file-text"></i></div><div><div class="stat-val" id="cnt-c">0</div><div class="stat-lbl">Contratos cargados</div></div></div>
+      <div class="stat-card"><div class="si si-orange"><i class="ti ti-paperclip"></i></div><div><div class="stat-val" id="cnt-a">0</div><div class="stat-lbl">Anexos cargados</div></div></div>
+    </div>
+
+    <!-- Contrato firmado -->
+    <div class="card">
+      <div class="card-hdr"><i class="ti ti-file-text" style="font-size:15px;color:var(--c2)"></i><span class="card-title">Contrato firmado</span>
+        <button class="btn primary sm" onclick="uploadDoc('contrato-list','Contrato','contrato-empty','.pdf,.docx,.doc');"><i class="ti ti-upload"></i> Cargar contrato</button>
+      </div>
+      <div class="card-body">
+        <div class="empty-sec" id="contrato-empty"><i class="ti ti-file-off"></i><p>No hay contrato cargado</p></div>
+        <div id="contrato-list"></div>
+        <div class="upload-area" onclick="uploadDoc('contrato-list','Contrato','contrato-empty','.pdf,.docx,.doc')">
+          <div class="ua-icon"><i class="ti ti-upload"></i></div>
+          <div class="ua-txt"><strong>Cargar contrato firmado</strong> — PDF, Word</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Anexos -->
+    <div class="card">
+      <div class="card-hdr"><i class="ti ti-paperclip" style="font-size:15px;color:var(--c2)"></i><span class="card-title">Anexos</span>
+        <button class="btn primary sm" onclick="uploadDoc('anexos-list','Anexo','anexos-empty')"><i class="ti ti-plus"></i> Agregar anexo</button>
+      </div>
+      <div class="card-body">
+        <div class="empty-sec" id="anexos-empty"><i class="ti ti-files-off"></i><p>No hay anexos cargados</p></div>
+        <div id="anexos-list"></div>
+        <div class="upload-area" onclick="uploadDoc('anexos-list','Anexo','anexos-empty')">
+          <div class="ua-icon"><i class="ti ti-upload"></i></div>
+          <div class="ua-txt"><strong>Cargar nuevo anexo</strong> — PDF, Word, Excel</div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Asistente IA del Contrato -->
+    <div class="card" id="ai-card">
+      <div class="card-hdr" style="background:linear-gradient(135deg,var(--c1),#1a3a58);border:none">
+        <div style="width:30px;height:30px;min-width:30px;border-radius:50%;background:rgba(252,102,0,.25);display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--c2)"><i class="ti ti-robot"></i></div>
+        <span class="card-title" style="color:#fff">Asistente IA del Contrato</span>
+        <div id="ai-status" style="font-size:10px;padding:2px 8px;border-radius:10px;background:rgba(255,255,255,.12);color:rgba(255,255,255,.6)">Sin contrato cargado</div>
+      </div>
+      <div class="card-body" style="padding:0;gap:0">
+        <!-- Mensajes -->
+        <div id="ai-msgs" style="min-height:180px;max-height:340px;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px">
+          <div id="ai-welcome" style="text-align:center;padding:24px 20px;color:var(--text3)">
+            <i class="ti ti-file-search" style="font-size:32px;display:block;margin-bottom:8px;opacity:.3"></i>
+            <div style="font-size:13px;font-weight:500;margin-bottom:4px">Carga el contrato para comenzar</div>
+            <div style="font-size:11px">Hazle preguntas en lenguaje natural como:<br><em>"¿Cuál es el plazo de entrega?"</em> · <em>"¿Qué dice la cláusula de multas?"</em></div>
+          </div>
+        </div>
+        <!-- Input -->
+        <div style="border-top:1px solid var(--border);padding:10px 14px;display:flex;gap:8px;align-items:flex-end">
+          <textarea id="ai-input" placeholder="Hazle una pregunta al contrato..." rows="1"
+            style="flex:1;padding:8px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:12px;font-family:inherit;outline:none;resize:none;line-height:1.5;max-height:100px;overflow-y:auto;transition:border-color .12s"
+            onfocus="this.style.borderColor='var(--c1)'" onblur="this.style.borderColor=''"
+            onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendAI();}"></textarea>
+          <button onclick="sendAI()" id="ai-send-btn"
+            style="width:34px;height:34px;min-width:34px;border-radius:var(--radius-sm);border:none;background:var(--c1);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;transition:all .12s;flex-shrink:0"
+            onmouseover="this.style.background='#1a3552'" onmouseout="this.style.background='var(--c1)'">
+            <i class="ti ti-send"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+(function(){
+  try{
+    var u=JSON.parse(sessionStorage.getItem('solarops_user')||localStorage.getItem('solarops_user')||'null');
+    if(!u){window.location.href='login.html';return;}
+    document.getElementById('tb-user').textContent=u.nombre;
+    var av=document.getElementById('tb-avatar');av.textContent=u.initials||'AU';av.style.background=u.color||'#FC6600';
+    var proyectos=JSON.parse(localStorage.getItem('solarops_proyectos')||'[]');
+    var id=parseInt(localStorage.getItem('solarops_proyecto_activo'));
+    var p=proyectos.find(function(x){return x.id===id;});
+    if(p){document.getElementById('sb-proj-name').textContent=p.nombre;document.getElementById('sb-proj-code').textContent=p.codigo||'';document.getElementById('tb-mod').textContent=p.nombre+' — Contrato';}
+  }catch(e){window.location.href='login.html';}
+})();
+
+var __fi=document.getElementById('__fi');
+function uploadDoc(listId,badge,emptyId,accept){
+  __fi.accept=accept||'.pdf,.jpg,.png,.docx,.doc,.xlsx';
+  __fi.onchange=function(){
+    var f=__fi.files[0];if(!f)return;
+    var ext=f.name.split('.').pop().toLowerCase();
+    var ic=ext==='pdf'?'fi-pdf':ext==='xlsx'||ext==='xls'?'fi-xls':ext==='docx'||ext==='doc'?'fi-word':'fi-generic';
+    var ti=ext==='pdf'?'ti-file-type-pdf':ext==='xlsx'||ext==='xls'?'ti-file-spreadsheet':ext==='docx'||ext==='doc'?'ti-file-word':'ti-file';
+    var now=new Date().toLocaleDateString('es-CL',{day:'2-digit',month:'short',year:'numeric'});
+    var sz=f.size<1024?f.size+' B':f.size<1048576?(f.size/1024).toFixed(1)+' KB':(f.size/1048576).toFixed(1)+' MB';
+    var row=document.createElement('div');row.className='doc-item';row.style.marginBottom='8px';
+    row.innerHTML='<div class="file-icon '+ic+'"><i class="ti '+ti+'"></i></div>'+
+      '<div class="doc-info"><div class="doc-name">'+f.name+'</div><div class="doc-meta">Cargado '+now+' · '+sz+'</div></div>'+
+      (badge?'<span style="padding:2px 8px;border-radius:10px;font-size:10px;font-weight:600;background:var(--bluebg);color:var(--blue)">'+badge+'</span>':'')+
+      '<div class="doc-actions"><button class="icon-btn" data-tip="Ver"><i class="ti ti-eye"></i></button>'+
+      '<button class="icon-btn" data-tip="Descargar"><i class="ti ti-download"></i></button>'+
+      '<button class="icon-btn danger" data-tip="Eliminar" onclick="this.closest(\'.doc-item\').remove();updateStats();initTips()"><i class="ti ti-trash"></i></button></div>';
+    document.getElementById(listId).appendChild(row);
+    var em=document.getElementById(emptyId);if(em)em.style.display='none';
+    __fi.value='';updateStats();initTips();
+  };
+  __fi.click();
+}
+function updateStats(){
+  document.getElementById('cnt-c').textContent=document.getElementById('contrato-list').children.length;
+  document.getElementById('cnt-a').textContent=document.getElementById('anexos-list').children.length;
+}
+var tip=document.getElementById('gtip');
+function posT(e){var x=e.clientX-tip.offsetWidth/2,y=e.clientY-tip.offsetHeight-12;if(x<4)x=4;tip.style.left=x+'px';tip.style.top=y+'px';}
+function initTips(){document.querySelectorAll('[data-tip]').forEach(function(el){el.onmouseenter=function(e){tip.textContent=el.getAttribute('data-tip');tip.classList.add('show');posT(e);};el.onmousemove=posT;el.onmouseleave=function(){tip.classList.remove('show');};});}
+// ── ASISTENTE IA DEL CONTRATO ─────────────────────────────────────────────
+var AI_CONTRATO_TEXTO = '';   // texto extraído del PDF/Word del contrato
+var AI_HISTORIAL = [];        // historial de mensajes para contexto
+
+// Capturar texto del contrato cuando se carga
+var _uploadDocOriginal = uploadDoc;
+function uploadDoc(listId, badge, emptyId, accept){
+  var fi = document.getElementById('__fi');
+  fi.accept = accept || '.pdf,.jpg,.png,.docx,.doc,.xlsx';
+  fi.onchange = function(){
+    var f = fi.files[0]; if(!f) return;
+    // Si es el contrato principal, intentar extraer texto
+    if(listId === 'contrato-list'){
+      extraerTextoContrato(f);
+    }
+    var ext = f.name.split('.').pop().toLowerCase();
+    var ic = ext==='pdf'?'fi-pdf':ext==='xlsx'||ext==='xls'?'fi-xls':ext==='docx'||ext==='doc'?'fi-word':'fi-generic';
+    var ti = ext==='pdf'?'ti-file-type-pdf':ext==='xlsx'||ext==='xls'?'ti-file-spreadsheet':ext==='docx'||ext==='doc'?'ti-file-word':'ti-file';
+    var now = new Date().toLocaleDateString('es-CL',{day:'2-digit',month:'short',year:'numeric'});
+    var sz = f.size<1024?f.size+' B':f.size<1048576?(f.size/1024).toFixed(1)+' KB':(f.size/1048576).toFixed(1)+' MB';
+    var row = document.createElement('div'); row.className = 'doc-item'; row.style.marginBottom = '8px';
+    row.innerHTML =
+      '<div class="file-icon '+ic+'"><i class="ti '+ti+'"></i></div>'+
+      '<div class="doc-info"><div class="doc-name">'+f.name+'</div><div class="doc-meta">Cargado '+now+' · '+sz+'</div></div>'+
+      (badge?'<span style="padding:2px 8px;border-radius:10px;font-size:10px;font-weight:600;background:var(--bluebg);color:var(--blue)">'+badge+'</span>':'')+
+      '<div class="doc-actions">'+
+        '<button class="icon-btn" data-tip="Ver"><i class="ti ti-eye"></i></button>'+
+        '<button class="icon-btn" data-tip="Descargar"><i class="ti ti-download"></i></button>'+
+        '<button class="icon-btn danger" data-tip="Eliminar" onclick="this.closest(\'.doc-item\').remove();updateStats();initTips()"><i class="ti ti-trash"></i></button>'+
+      '</div>';
+    document.getElementById(listId).appendChild(row);
+    var em = document.getElementById(emptyId); if(em) em.style.display = 'none';
+    fi.value = ''; updateStats(); initTips();
+  };
+  fi.click();
+}
+
+function extraerTextoContrato(file){
+  var ext = file.name.split('.').pop().toLowerCase();
+  var status = document.getElementById('ai-status');
+
+  if(ext === 'pdf'){
+    // Leer PDF como base64 para enviarlo a Claude con vision
+    var reader = new FileReader();
+    reader.onload = function(e){
+      var base64 = e.target.result.split(',')[1];
+      AI_CONTRATO_TEXTO = '__PDF_BASE64__:' + base64 + ':__FNAME__:' + file.name;
+      AI_HISTORIAL = [];
+      if(status){
+        status.textContent = '✓ ' + file.name;
+        status.style.background = 'rgba(22,163,74,.25)';
+        status.style.color = '#86efac';
+      }
+      document.getElementById('ai-welcome').style.display = 'none';
+      addAIMsg('assistant', '¡Contrato cargado! 📄 Soy tu asistente para <strong>' + file.name + '</strong>. Puedes preguntarme sobre plazos, montos, cláusulas, condiciones o cualquier detalle del contrato.');
+    };
+    reader.readAsDataURL(file);
+  } else if(ext === 'docx' || ext === 'doc'){
+    // Para Word, usar mammoth si está disponible
+    if(typeof mammoth !== 'undefined'){
+      var reader = new FileReader();
+      reader.onload = function(e){
+        mammoth.extractRawText({arrayBuffer: e.target.result}).then(function(result){
+          AI_CONTRATO_TEXTO = result.value;
+          AI_HISTORIAL = [];
+          if(status){
+            status.textContent = '✓ ' + file.name;
+            status.style.background = 'rgba(22,163,74,.25)';
+            status.style.color = '#86efac';
+          }
+          document.getElementById('ai-welcome').style.display = 'none';
+          addAIMsg('assistant', '¡Contrato cargado! 📄 Soy tu asistente para <strong>' + file.name + '</strong>. Puedes preguntarme sobre plazos, montos, cláusulas, condiciones o cualquier detalle del contrato.');
+        }).catch(function(){
+          AI_CONTRATO_TEXTO = '[Archivo Word cargado: ' + file.name + ']';
+          finalizarCargaAI(file.name, status);
+        });
+      };
+      reader.readAsArrayBuffer(file);
+    } else {
+      // Sin mammoth — indicar que está cargado pero sin extracción
+      AI_CONTRATO_TEXTO = '[Archivo Word: ' + file.name + ' — texto no extraíble sin librería]';
+      finalizarCargaAI(file.name, status);
+    }
+  } else {
+    AI_CONTRATO_TEXTO = '[Archivo cargado: ' + file.name + ']';
+    finalizarCargaAI(file.name, status);
+  }
+}
+
+function finalizarCargaAI(fname, status){
+  AI_HISTORIAL = [];
+  if(status){
+    status.textContent = '✓ ' + fname;
+    status.style.background = 'rgba(22,163,74,.25)';
+    status.style.color = '#86efac';
+  }
+  document.getElementById('ai-welcome').style.display = 'none';
+  addAIMsg('assistant', '¡Contrato cargado! 📄 Soy tu asistente para <strong>' + fname + '</strong>. Puedes preguntarme sobre plazos, montos, cláusulas, condiciones o cualquier detalle del contrato.');
+}
+
+function addAIMsg(role, html, id){
+  var msgs = document.getElementById('ai-msgs');
+  var div = document.createElement('div');
+  div.style.cssText = 'display:flex;gap:8px;align-items:flex-start' + (role==='user'?';flex-direction:row-reverse':'');
+  if(id) div.id = id;
+  var avatar = document.createElement('div');
+  avatar.style.cssText = 'width:26px;height:26px;min-width:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;margin-top:2px';
+  if(role==='user'){
+    avatar.style.background = 'var(--c2)'; avatar.style.color = '#fff';
+    avatar.textContent = document.getElementById('tb-avatar').textContent || 'U';
+  } else {
+    avatar.style.background = 'var(--c1)'; avatar.style.color = '#fff';
+    avatar.innerHTML = '<i class="ti ti-robot" style="font-size:12px"></i>';
+  }
+  var bubble = document.createElement('div');
+  bubble.style.cssText = 'max-width:82%;padding:9px 12px;border-radius:10px;font-size:12px;line-height:1.55;' +
+    (role==='user'
+      ? 'background:var(--c1);color:#fff;border-bottom-right-radius:3px'
+      : 'background:var(--surface2);color:var(--text1);border:1px solid var(--border);border-bottom-left-radius:3px');
+  bubble.innerHTML = html;
+  div.appendChild(avatar);
+  div.appendChild(bubble);
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+  return bubble;
+}
+
+async function sendAI(){
+  var input = document.getElementById('ai-input');
+  var q = input.value.trim(); if(!q) return;
+
+  if(!AI_CONTRATO_TEXTO){
+    addAIMsg('assistant', '⚠️ Primero carga el contrato en la sección de arriba para que pueda responder preguntas sobre él.');
+    return;
+  }
+
+  input.value = ''; input.style.height = 'auto';
+  addAIMsg('user', q.replace(/</g,'&lt;').replace(/>/g,'&gt;'));
+
+  // Burbuja de typing
+  var typingBubble = addAIMsg('assistant', '<span style="display:inline-flex;gap:4px;align-items:center"><span class="ai-dot"></span><span class="ai-dot"></span><span class="ai-dot"></span></span>', 'ai-typing');
+
+  // Agregar CSS de typing si no existe
+  if(!document.getElementById('ai-dot-css')){
+    var s = document.createElement('style'); s.id = 'ai-dot-css';
+    s.textContent = '@keyframes aiDot{0%,80%,100%{transform:scale(0.6);opacity:.4}40%{transform:scale(1);opacity:1}}' +
+      '.ai-dot{width:6px;height:6px;border-radius:50%;background:var(--text3);display:inline-block;animation:aiDot 1.2s infinite ease-in-out}' +
+      '.ai-dot:nth-child(2){animation-delay:.15s}.ai-dot:nth-child(3){animation-delay:.3s}';
+    document.head.appendChild(s);
+  }
+
+  // Construir mensajes para la API
+  AI_HISTORIAL.push({role:'user', content: q});
+
+  try {
+    var messages;
+    var systemPrompt = 'Eres un asistente experto en contratos de construcción y proyectos de energía solar fotovoltaica para Geom Industrial SpA. ' +
+      'Tu rol es responder preguntas sobre el contrato que se te proporciona de forma precisa, clara y concisa. ' +
+      'Cuando cites partes del contrato, indica la cláusula o sección. ' +
+      'Si la información no está en el contrato, dilo claramente. ' +
+      'Responde siempre en español.';
+
+    if(AI_CONTRATO_TEXTO.startsWith('__PDF_BASE64__:')){
+      // PDF — enviar como documento base64
+      var parts = AI_CONTRATO_TEXTO.split(':__FNAME__:');
+      var b64 = parts[0].replace('__PDF_BASE64__:','');
+      var fname = parts[1] || 'contrato.pdf';
+      messages = [{
+        role: 'user',
+        content: [
+          {type:'document', source:{type:'base64', media_type:'application/pdf', data:b64}},
+          {type:'text', text: 'Contrato: ' + fname + '\n\nPregunta: ' + q}
+        ]
+      }];
+      // Agregar historial previo si existe (sin el PDF para no repetirlo)
+      if(AI_HISTORIAL.length > 1){
+        var histSinPDF = AI_HISTORIAL.slice(0,-1).map(function(m){
+          return {role:m.role, content: typeof m.content==='string'?m.content:m.content};
+        });
+        messages = histSinPDF.concat(messages);
+      }
+    } else {
+      // Texto extraído — enviar en el primer mensaje de sistema
+      var contexto = AI_CONTRATO_TEXTO.substring(0, 80000);
+      messages = AI_HISTORIAL.map(function(m, i){
+        if(i === 0 && m.role === 'user'){
+          return {role:'user', content: 'CONTRATO:\n\n' + contexto + '\n\n---\nPREGUNTA: ' + m.content};
+        }
+        return m;
+      });
+    }
+
+    var resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: systemPrompt,
+        messages: messages
+      })
+    });
+
+    var data = await resp.json();
+    var answer = (data.content && data.content[0] && data.content[0].text) || 'No pude obtener una respuesta.';
+
+    // Reemplazar burbuja de typing
+    var typing = document.getElementById('ai-typing');
+    if(typing){
+      var bubble = typing.querySelector('div:last-child');
+      if(bubble) bubble.innerHTML = answer.replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>');
+      typing.removeAttribute('id');
+    }
+
+    AI_HISTORIAL.push({role:'assistant', content: answer});
+
+  } catch(err){
+    var typing = document.getElementById('ai-typing');
+    if(typing){
+      var bubble = typing.querySelector('div:last-child');
+      if(bubble) bubble.innerHTML = '⚠️ Error al conectar con el asistente. Verifica tu conexión e inténtalo de nuevo.';
+      typing.removeAttribute('id');
+    }
+    AI_HISTORIAL.pop();
+  }
+}
+
+initTips();
+</script>
+</body>
+</html>
